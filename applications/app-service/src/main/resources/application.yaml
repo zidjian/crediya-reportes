@@ -11,10 +11,6 @@ spring:
       path: "/h2"
   profiles:
     include: null
-  redis:
-      data:
-          host: "creadiya-reportes-kwmz9m.serverless.use1.cache.amazonaws.com"
-          port: 6379
 entrypoint:
   sqs:
     region: "us-east-1"
@@ -24,3 +20,6 @@ entrypoint:
     maxNumberOfMessages: 10
     visibilityTimeoutSeconds: 10
     numberOfThreads: 1
+aws:
+  dynamodb:
+    endpoint: "http://localhost:8000"
