@@ -3,8 +3,10 @@ apply plugin: 'org.springframework.boot'
 dependencies {
 	testImplementation 'com.fasterxml.jackson.core:jackson-databind'
 	implementation project(':dynamo-db')
+	implementation project(':ses-email')
 	implementation project(':metrics')
 	implementation 'software.amazon.awssdk:sts'
+	implementation 'software.amazon.awssdk:ses'
 	implementation project(':sqs-listener')
 	implementation 'org.reactivecommons.utils:object-mapper:0.1.0'
     implementation project(':model')
