@@ -35,7 +35,7 @@ public class SQSListener {
 
     private Flux<Void> listenRetryRepeat() {
         return listen()
-                .doOnError(e -> log.error("Error listening sqs queue", e))
+                .doOnError(e -> log.error("Error al escuchar la cola SQS", e))
                 .repeat();
     }
 
@@ -46,7 +46,7 @@ public class SQSListener {
                         .tag("operation", operation)
                         .metrics()
                         .then(confirm(message)))
-                .onErrorContinue((e, o) -> log.error("Error listening sqs message", e));
+                .onErrorContinue((e, o) -> log.error("Error al escuchar el mensaje SQS", e));
     }
 
     private Mono<Void> confirm(Message message) {
@@ -58,7 +58,7 @@ public class SQSListener {
     private Flux<Message> getMessages() {
         return Mono.fromCallable(this::getReceiveMessageRequest)
                 .flatMap(request -> Mono.fromFuture(client.receiveMessage(request)))
-                .doOnNext(response -> log.debug("{} received messages from sqs", response.messages().size()))
+                .doOnNext(response -> log.debug("{} mensajes recibidos de SQS", response.messages().size()))
                 .flatMapMany(response -> Flux.fromIterable(response.messages()));
     }
 

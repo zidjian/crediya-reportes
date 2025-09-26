@@ -1,14 +1,21 @@
 package co.com.zabdi.config;
 
-import org.springframework.context.annotation.ComponentScan;
+import co.com.zabdi.model.gateways.ReportRepository;
+import co.com.zabdi.usecase.GetReportsUseCase;
+import co.com.zabdi.usecase.ProcessReportUseCase;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.FilterType;
 
 @Configuration
-@ComponentScan(basePackages = "co.com.zabdi.usecase",
-        includeFilters = {
-                @ComponentScan.Filter(type = FilterType.REGEX, pattern = "^.+UseCase$")
-        },
-        useDefaultFilters = false)
 public class UseCasesConfig {
+
+    @Bean
+    public GetReportsUseCase getReportsUseCase(ReportRepository reportRepository) {
+        return new GetReportsUseCase(reportRepository);
+    }
+
+    @Bean
+    public ProcessReportUseCase processReportUseCase(ReportRepository reportRepository) {
+        return new ProcessReportUseCase(reportRepository);
+    }
 }

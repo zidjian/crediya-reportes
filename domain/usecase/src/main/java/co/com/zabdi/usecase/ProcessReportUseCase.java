@@ -1,0 +1,28 @@
+package co.com.zabdi.usecase;
+
+import co.com.zabdi.model.Report;
+import co.com.zabdi.model.ReportMessage;
+import co.com.zabdi.model.gateways.ReportRepository;
+import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Mono;
+
+@RequiredArgsConstructor
+public class ProcessReportUseCase {
+
+    private final ReportRepository reportRepository;
+
+    public Mono<Void> processReport(ReportMessage reportMessage) {
+        return Mono.fromRunnable(() -> {
+            System.out.println("Mensaje recibido: " + reportMessage);
+        }).then(saveReport(reportMessage));
+    }
+
+    private Mono<Void> saveReport(ReportMessage reportMessage) {
+        String id = "main-report";
+        Report report = new Report();
+        report.setId(id);
+        report.setTotalSolicitudesAprobadas(reportMessage.getTotalSolicitudesAprobadas());
+        report.setMontoTotalAprobado(reportMessage.getMontoTotalAprobado());
+        return reportRepository.save(report);
+    }
+}

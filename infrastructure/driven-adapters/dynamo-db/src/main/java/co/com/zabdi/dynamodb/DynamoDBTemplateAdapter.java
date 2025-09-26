@@ -21,7 +21,7 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Object /*
          *  super(repository, mapper, d -> mapper.mapBuilder(d,ObjectModel.ObjectModelBuilder.class).build());
          *  Or using mapper.map with the class of the object model
          */
-        super(connectionFactory, mapper, d -> mapper.map(d, Object.class /*domain model*/), "table_name", "secondary_index" /*index is optional*/);
+        super(connectionFactory, mapper, d -> mapper.map(d, Object.class /*domain model*/), "table_name" /*index is optional*/);
     }
 
     public Mono<List<Object /*domain model*/>> getEntityBySomeKeys(String partitionKey, String sortKey) {
@@ -31,7 +31,7 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<Object /*
 
     public Mono<List<Object /*domain model*/>> getEntityBySomeKeysByIndex(String partitionKey, String sortKey) {
         QueryEnhancedRequest queryExpression = generateQueryExpression(partitionKey, sortKey);
-        return queryByIndex(queryExpression, "secondary_index" /*index is optional if you define in constructor*/);
+        return query(queryExpression); // Using main table query since no index is defined
     }
 
     private QueryEnhancedRequest generateQueryExpression(String partitionKey, String sortKey) {

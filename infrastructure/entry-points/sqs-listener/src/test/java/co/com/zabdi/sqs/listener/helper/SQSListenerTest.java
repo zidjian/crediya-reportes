@@ -2,12 +2,15 @@ package co.com.zabdi.sqs.listener.helper;
 
 import co.com.zabdi.sqs.listener.SQSProcessor;
 import co.com.zabdi.sqs.listener.config.SQSProperties;
+import co.com.zabdi.usecase.ProcessReportUseCase;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.test.util.ReflectionTestUtils;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 import software.amazon.awssdk.services.sqs.SqsAsyncClient;
 import software.amazon.awssdk.services.sqs.model.DeleteMessageRequest;
@@ -28,6 +31,12 @@ class SQSListenerTest {
 
     @Mock
     private SQSProperties sqsProperties;
+
+    @Mock
+    private ProcessReportUseCase processReportUseCase;
+
+    @Mock
+    private ObjectMapper objectMapper;
 
     @BeforeEach
     void setUp() {
@@ -55,10 +64,13 @@ class SQSListenerTest {
 
     @Test
     void listenerTest() {
+        // Mock the ProcessReportUseCase to return Mono.empty()
+        when(processReportUseCase.processReport(any())).thenReturn(Mono.empty());
+        
         var sqsListener = SQSListener.builder()
                 .client(asyncClient)
                 .properties(sqsProperties)
-                .processor(new SQSProcessor())
+                .processor(new SQSProcessor(processReportUseCase, objectMapper))
                 .operation("operation")
                 .build();
 
